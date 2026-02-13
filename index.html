@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>jijiji</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>💖 Misión San Valentín 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow-x: hidden;
+      text-align: center;
+      color: white;
+    }
+
+    h1 {
+      margin-top: 40px;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      padding: 25px;
+      border-radius: 20px;
+      margin: 30px auto;
+      width: 90%;
+      max-width: 550px;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: all 0.6s ease;
+      display: none;
+    }
+
+    .visible {
+      display: block;
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 12px;
+      background: white;
+      color: #ff4b7d;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* 💕 Corazones */
+    .heart {
+      position: fixed;
+      color: rgba(255, 255, 255, 0.8);
+      animation: float 8s linear infinite;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+
+    /* 💌 Carta */
+    #cartaTexto {
+      white-space: pre-line;
+      text-align: left;
+      margin-top: 15px;
+      font-size: 16px;
+      min-height: 150px;
+    }
+
+    iframe {
+      border-radius: 15px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>💌 Misión Especial 💌</h1>
+
+  <div id="inicio" class="box visible">
+    <p>Hola miaumorcito…</p>
+    <p>Tienes una misión secundaria hoy jejeje 😌💖</p>
+    <button onclick="mostrar('pista1')">Comenzar</button>
+  </div>
+
+  <div id="pista1" class="box">
+    <h2>Pista 1 🔎</h2>
+    <p>¿Dónde fue nuestra primera cita? (Respuestas posibles: Parque Hundido, Parque Japonés, Jardin Bepensa)</p>
+    <input type="text" id="r1">
+    <br>
+    <button onclick="verificar1()">Desbloquear</button>
+  </div>
+
+  <div id="pista2" class="box">
+    <h2>Pista 2 💕</h2>
+    <p>¿Cómo se cultivan las papas? (posibles respuestas: árboles, plantas, raíces) </p>
+    <input type="text" id="r2">
+    <br>
+    <button onclick="verificar2()">Desbloquear</button>
+  </div>
+
+  <div id="mision" class="box">
+    <h2>🎁 MISIÓN FINAL 🎁</h2>
+    <p>Perfecto! Haz desbloqueado la ubicación secreta, necesitas llevar ID💝</p>
+
+    <!-- 🗺️ PEGA AQUÍ TU LINK DE GOOGLE MAPS EMBED -->
+    <iframe src="https://maps.app.goo.gl/FVabzBFmLSqpW4Re8" width="100%" height="250" loading="lazy">
+    </iframe>
+
+    <button onclick="mostrarCarta()">Ya lo recogí 💖</button>
+  </div>
+
+  <div id="carta" class="box">
+    <h2>💌 Una última cosa...</h2>
+    <div id="cartaTexto"></div>
+  </div>
+
+  <!-- 🎵 Música -->
+  <audio id="musica" loop>
+    <!-- Puedes cambiar el link por una canción instrumental romántica -->
+    <source src="https://www.youtube.com/watch?v=zisZhHJPBBQ&list=RDzisZhHJPBBQ&start_radio=1" type="audio/mp3">
+  </audio>
+
+  <script>
+    /* 💕 Corazones flotando */
+    function crearCorazon() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💗";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+      heart.style.animationDuration = (Math.random() * 5 + 5) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+    setInterval(crearCorazon, 500);
+    /* 🎵 */
+    document.body.addEventListener("click", () => {
+      document.getElementById("musica").play();
+    }, {
+      once: true
+    });
+
+    function mostrar(id) {
+      document.querySelectorAll(".box").forEach(box => box.classList.remove("visible"));
+      document.getElementById(id).classList.add("visible");
+    }
+    /* 🔐 Cambia respuestas aquí */
+    function verificar1() {
+      if (document.getElementById("r1").value === "Jardin Bepensa") {
+        mostrar("pista2");
+      } else {
+        alert("Mmm… intenta otra vez 😏");
+      }
+    }
+
+    function verificar2() {
+      if (document.getElementById("r2").value === "raíces") {
+        mostrar("mision");
+      } else {
+        alert("Casi… piensa bien ❤️");
+      }
+    }
+    /* 💌 Carta animada */
+    function mostrarCarta() {
+      mostrar("carta");
+      const texto = `Hola Tonoto…
+
+Si llegaste hasta aquí es porque superaste todas las pruebas,
+sé lo mucho que te gusta jugar, espero que esta mini aventura te hiciera sonreír.
+
+Te quiero más de lo que puedo programar en esta página 💖`;
+      let i = 0;
+      const velocidad = 40;
+
+      function escribir() {
+        if (i < texto.length) {
+          document.getElementById("cartaTexto").innerHTML += texto.charAt(i);
+          i++;
+          setTimeout(escribir, velocidad);
+        }
+      }
+      escribir();
+    }
+  </script>
+
+</body>
+
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
