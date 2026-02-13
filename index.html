@@ -3,7 +3,7 @@
 
   <head>
     <meta charset="UTF-8">
-    <title>jijiji</title>
+    <title>juego final</title>
     <link rel="stylesheet" href="./style.css">
 
   </head>
@@ -125,7 +125,7 @@
 
   <div id="pista1" class="box">
     <h2>Pista 1 🔎</h2>
-    <p>¿Dónde fue nuestra primera cita? (Respuestas posibles: Parque Hundido, Parque Japonés, Jardin Bepensa)</p>
+    <p>¿Dónde fue nuestra primera cita? (Respuestas posibles: Parque Hundido, Parque Japonés, Jardín Bepensa)</p>
     <input type="text" id="r1">
     <br>
     <button onclick="verificar1()">Desbloquear</button>
@@ -144,7 +144,7 @@
     <p>Perfecto! Haz desbloqueado la ubicación secreta, necesitas llevar ID💝</p>
 
     <!-- 🗺️ PEGA AQUÍ TU LINK DE GOOGLE MAPS EMBED -->
-    <iframe src="https://maps.app.goo.gl/FVabzBFmLSqpW4Re8" width="100%" height="250" loading="lazy">
+    <iframe src="https://maps.app.goo.gl/GcVbcYUefPPCVpPXA" width="100%" height="250" loading="lazy">
     </iframe>
 
     <button onclick="mostrarCarta()">Ya lo recogí 💖</button>
@@ -158,7 +158,7 @@
   <!-- 🎵 Música -->
   <audio id="musica" loop>
     <!-- Puedes cambiar el link por una canción instrumental romántica -->
-    <source src="https://www.youtube.com/watch?v=zisZhHJPBBQ&list=RDzisZhHJPBBQ&start_radio=1" type="audio/mp3">
+    <source src="https://soundfly.es/track/8571164/purpura#google_vignette" type="audio/mp3">
   </audio>
 
   <script>
@@ -187,7 +187,7 @@
     }
     /* 🔐 Cambia respuestas aquí */
     function verificar1() {
-      if (document.getElementById("r1").value === "Jardin Bepensa") {
+      if (document.getElementById("r1").value === "Jardín Bepensa") {
         mostrar("pista2");
       } else {
         alert("Mmm… intenta otra vez 😏");
